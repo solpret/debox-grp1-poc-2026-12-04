@@ -15,32 +15,35 @@ contract Grp1Test is Test {
 
     function testDonateZeroAddressFreeCredit() public {
         bytes memory meta = hex"1234";
+        uint256 balBefore = address(group).balance;
         vm.startPrank(user, user);
         group.donate(meta, 1 ether, address(0));
         vm.stopPrank();
         // Ledger credited 1 ether...
         assertEq(group.getBalance(meta, address(0)), 1 ether);
         // ...but no ETH ever entered the contract (free credit).
-        assertEq(address(group).balance, 0);
+        assertEq(address(group).balance, balBefore);
     }
 
     function testDonateEoaTokenFreeCredit() public {
         bytes memory meta = hex"5678";
         address eoaToken = address(0xCAFE);
+        uint256 balBefore = address(group).balance;
         vm.startPrank(user, user);
         group.donate(meta, 5 ether, eoaToken);
         vm.stopPrank();
         assertEq(group.getBalance(meta, eoaToken), 5 ether);
-        assertEq(address(group).balance, 0);
+        assertEq(address(group).balance, balBefore);
     }
 
     function testDonateMainTokenControl() public {
         bytes memory meta = hex"1234";
         vm.deal(user, 10 ether);
+        uint256 balBefore = address(group).balance;
         vm.startPrank(user, user);
         group.donateMainToken{value: 1 ether}(meta, 1 ether);
         vm.stopPrank();
         assertEq(group.getBalance(meta, address(0)), 1 ether);
-        assertEq(address(group).balance, 1 ether);
+        assertEq(address(group).balance, balBefore + 1 ether);
     }
 }
