@@ -1,0 +1,12 @@
+name: PoC H-GRP-1 DeBox donate free-credit
+on: [push, workflow_dispatch]
+jobs:
+  poc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Install deps
+        run: forge install OpenZeppelin/openzeppelin-contracts@v4.9.6 --no-commit && forge install foundry-rs/forge-std@v1.9.6 --no-commit
+      - name: Run PoC (fork mainnet @ 26557533)
+        run: forge test --fork-url https://ethereum.publicnode.com --fork-block-number 26557533 -vvv
