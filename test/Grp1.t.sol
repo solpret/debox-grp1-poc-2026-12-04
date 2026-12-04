@@ -5,8 +5,8 @@ import "../src/GroupAssetManagement.sol";
 
 contract Grp1Test is Test {
     GroupAssetManagement group;
-    address constant SBT_DUMMY = 0xdc968c02db6b9eda63e53148f278c9b2520f1906; // MOD SBT live
-    address constant SIGNER = 0x82eb6481ab69df6f8b43b9883ca611b8ea630095; // owner/signer live
+    address constant SBT_DUMMY = 0xdc968C02Db6b9EdA63E53148f278c9b2520F1906; // MOD SBT live
+    address constant SIGNER = 0x82eb6481aB69dF6f8B43b9883cA611B8EA630095; // owner/signer live
     address user = address(0xBEEF);
 
     function setUp() public {
